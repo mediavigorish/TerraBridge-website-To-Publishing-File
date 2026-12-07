@@ -120,3 +120,48 @@
   .hp-name{font-size:15px}
   .hp-value{font-size:20px}
 }
+
+/* ---- Featured product: MARIYAMA Motorised Knapsack Sprayer ---- */
+.featured-sprayer{padding-block:64px}
+.sprayer-card{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px;align-items:center;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:34px;box-shadow:0 18px 42px rgba(7,45,31,.07)}
+.sprayer-card-compact{padding:28px;gap:30px}
+.sprayer-media{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;align-items:center;justify-content:center}
+.sprayer-media img{width:100%;max-width:390px;max-height:460px;height:auto;object-fit:contain;margin:0 auto}
+.sprayer-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.soon-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-900);color:var(--gold);font:800 13px/1.2 var(--f-display);letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:6px}
+.sprayer-copy h2{font-size:clamp(28px,3.3vw,42px);color:var(--green-900)}
+.sprayer-copy h4{font-size:clamp(24px,2.7vw,34px);color:var(--green-900);font-weight:850}
+.sprayer-crops{font:700 17px/1.4 var(--f-body);color:var(--green-800)}
+.sprayer-offer{width:100%;background:var(--leaf-soft);border-left:4px solid var(--gold);border-radius:8px;padding:16px 18px;display:grid;gap:8px}
+.sprayer-offer-title{font:800 15px/1.3 var(--f-display);letter-spacing:.04em;color:var(--green-900)}
+.sprayer-offer-body{font-size:15.5px;line-height:1.55;color:var(--ink)}
+.sprayer-offer-urgent{font:800 14.5px/1.3 var(--f-display);letter-spacing:.05em;color:var(--green-800)}
+.sprayer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.btn-reserve{background:var(--gold);color:var(--green-900);border-color:var(--gold-deep);font-weight:900;letter-spacing:.04em;padding:0 26px;box-shadow:0 8px 20px rgba(201,138,18,.24)}
+.btn-reserve:hover{background:#ffc544}
+
+/* Agricultural Sprayers listing & catalogue integration */
+.sprayer-detail-wrap{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.sprayer-detail-wrap[hidden]{display:none}
+.sprayer-detail-head{margin-bottom:20px}
+.sprayer-detail-head .eyebrow{margin-bottom:6px}
+.sprayer-detail-head h3{font-size:clamp(22px,2.5vw,30px);color:var(--green-900)}
+.item-img-contain{object-fit:contain!important;background:#fff!important;padding:10px}
+.item-soon{display:inline-block;align-self:flex-start;margin:2px 0;padding:3px 8px;border-radius:4px;background:var(--green-900);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.item-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.item-actions .add{margin-top:0}
+.item-reserve{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--green-900);border:1px solid var(--gold-deep);border-radius:6px;padding:7px 11px;font:800 12.5px/1 var(--f-display);text-decoration:none;letter-spacing:.03em}
+.item-reserve:hover{background:#ffc544}
+.add-lg{min-height:50px;padding:0 20px;border-radius:8px;font-size:15px;margin-top:0}
+
+@media (max-width:900px){
+  .sprayer-card,.sprayer-card-compact{grid-template-columns:1fr;padding:24px;gap:24px}
+  .sprayer-media img{max-height:360px}
+}
+@media (max-width:640px){
+  .featured-sprayer{padding-block:44px}
+  .sprayer-card,.sprayer-card-compact{padding:18px;gap:18px}
+  .sprayer-media{padding:14px}
+  .sprayer-media img{max-height:300px}
+  .sprayer-actions .btn,.sprayer-actions .add-lg{flex:1 1 100%;justify-content:center}
+}

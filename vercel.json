@@ -14,7 +14,7 @@
       ]
     },
     {
-      "source": "/(img|assets|docs)/(.*)",
+      "source": "/(img|assets|docs|public)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

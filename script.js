@@ -63,31 +63,42 @@ showHp(4);
 window.addEventListener('load',function(){HP.forEach(function(h,i){var im=new Image();im.src='img/hp'+i+'.webp'})});
 
 /* ---------- implements ---------- */
-var CAT={land:'Land preparation',crop:'Planting & crop care',handling:'Handling & post-harvest'};
+var CAT={land:'Land preparation',crop:'Planting & crop care',handling:'Handling & post-harvest',sprayers:'Agricultural Sprayers'};
 var IMP=[
- ['disc-ploughs','Disc ploughs','land','Primary tillage to open and turn the soil.'],
- ['disc-harrows','Disc harrows','land','Break clods and level the field after ploughing.'],
- ['rotary-tillers','Rotary tillers','land','Fine seedbed preparation in a single pass.'],
- ['cultivators','Cultivators','land','Tined cultivation and weed control between seasons.'],
- ['maize-planters','Maize planters','crop','Row planting with accurate seed spacing.'],
- ['seeders','Seeders & planters','crop','Drilling for grains and small seeds.'],
- ['sprayers','Crop sprayers','crop','Boom spraying for crop protection.'],
- ['spreaders','Fertiliser spreaders','crop','Even broadcasting of fertiliser.'],
- ['trailers','Trailers & tippers','handling','Move produce, inputs and materials.'],
- ['loaders','Front loaders & backhoes','handling','Lifting, loading and earthworks.'],
- ['balers','Mowers & balers','handling','Hay and fodder for livestock farms.'],
- ['shellers','Shellers & processing','handling','Shelling, threshing and processing after harvest.']
+ {img:'img/disc-ploughs.webp',name:'Disc ploughs',cat:'land',tags:['land'],desc:'Primary tillage to open and turn the soil.'},
+ {img:'img/disc-harrows.webp',name:'Disc harrows',cat:'land',tags:['land'],desc:'Break clods and level the field after ploughing.'},
+ {img:'img/rotary-tillers.webp',name:'Rotary tillers',cat:'land',tags:['land'],desc:'Fine seedbed preparation in a single pass.'},
+ {img:'img/cultivators.webp',name:'Cultivators',cat:'land',tags:['land'],desc:'Tined cultivation and weed control between seasons.'},
+ {img:'img/maize-planters.webp',name:'Maize planters',cat:'crop',tags:['crop'],desc:'Row planting with accurate seed spacing.'},
+ {img:'img/seeders.webp',name:'Seeders & planters',cat:'crop',tags:['crop'],desc:'Drilling for grains and small seeds.'},
+ {img:'img/sprayers.webp',name:'Crop sprayers',cat:'crop',tags:['crop','sprayers'],desc:'Boom spraying for crop protection.'},
+ {img:'public/assets/aistudio/Mariyama_Backpack_Mist_Blower_454d04e5.png',name:'MARIYAMA Motorised Knapsack Sprayer',cat:'sprayers',tags:['crop','sprayers'],desc:'Ideal for cocoa, cashew and other agricultural crops. Coming soon to Ghana — reserve early for special introductory pricing.',contain:true,comingSoon:true},
+ {img:'img/spreaders.webp',name:'Fertiliser spreaders',cat:'crop',tags:['crop'],desc:'Even broadcasting of fertiliser.'},
+ {img:'img/trailers.webp',name:'Trailers & tippers',cat:'handling',tags:['handling'],desc:'Move produce, inputs and materials.'},
+ {img:'img/loaders.webp',name:'Front loaders & backhoes',cat:'handling',tags:['handling'],desc:'Lifting, loading and earthworks.'},
+ {img:'img/balers.webp',name:'Mowers & balers',cat:'handling',tags:['handling'],desc:'Hay and fodder for livestock farms.'},
+ {img:'img/shellers.webp',name:'Shellers & processing',cat:'handling',tags:['handling'],desc:'Shelling, threshing and processing after harvest.'}
 ];
 var catEl=$('#catalogue');
+var WA_MARIYAMA='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello TerraBridge Agri Solutions. I am interested in reserving the MARIYAMA Motorised Knapsack Sprayer and would like to benefit from the special introductory offer. Please share more information.');
 IMP.forEach(function(m){
-  var a=document.createElement('article');a.className='item';a.dataset.cat=m[2];
-  a.innerHTML='<img src="img/'+m[0]+'.webp" alt="'+m[1]+'" loading="lazy" width="700" height="450"><div class="item-body"><span class="item-cat">'+CAT[m[2]]+'</span><h3>'+m[1]+'</h3><p>'+m[3]+'</p><button class="add" type="button" aria-pressed="false" data-item="'+m[1]+'">Add</button></div>';
+  var a=document.createElement('article');a.className='item'+(m.contain?' item-sprayer':'');a.dataset.cat=m.cat;a.dataset.tags=m.tags.join(',');
+  var imgCls=m.contain?' class="item-img-contain"':'';
+  var badge=m.comingSoon?'<span class="item-soon">🇬🇭 Coming Soon</span>':'';
+  var extraAction=m.comingSoon?'<a class="item-reserve" href="'+WA_MARIYAMA+'" target="_blank" rel="noopener">RESERVE NOW</a>':'';
+  a.innerHTML='<img'+imgCls+' src="'+m.img+'" alt="'+m.name+'" loading="lazy" width="700" height="450"><div class="item-body"><span class="item-cat">'+CAT[m.cat]+'</span>'+badge+'<h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="item-actions"><button class="add" type="button" aria-pressed="false" data-item="'+m.name+'">Add</button>'+extraAction+'</div></div>';
   catEl.appendChild(a);
 });
-catEl.addEventListener('click',function(e){var b=e.target.closest('.add');if(b)toggleItem(b.dataset.item)});
+document.addEventListener('click',function(e){var b=e.target.closest('.add');if(b)toggleItem(b.dataset.item)});
+var sprayerDetailEl=$('#agricultural-sprayers');
 $$('.chip').forEach(function(c){c.addEventListener('click',function(){
+  var f=c.dataset.filter;
   $$('.chip').forEach(function(x){x.classList.toggle('is-on',x===c)});
-  $$('.item').forEach(function(it){it.hidden=c.dataset.filter!=='all'&&it.dataset.cat!==c.dataset.filter});
+  $$('.item').forEach(function(it){
+    var tags=(it.dataset.tags||'').split(',');
+    it.hidden=f!=='all'&&tags.indexOf(f)===-1;
+  });
+  if(sprayerDetailEl){sprayerDetailEl.hidden=f!=='all'&&f!=='crop'&&f!=='sprayers';}
 })});
 
 /* ---------- builder ---------- */

@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const distDir = path.join(__dirname, 'dist');
 
 const staticFiles = ['index.html', 'script.js', 'styles.css', 'updates.css'];
-const staticDirs = ['img', 'assets', 'docs'];
+const staticDirs = ['img', 'assets', 'docs', 'public'];
 
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
