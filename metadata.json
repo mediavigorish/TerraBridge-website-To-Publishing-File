@@ -1,0 +1,6 @@
+{
+  "name": "TerraBridge Agri Solutions",
+  "description": "TerraBridge Agri Solutions Ltd, Accra: authorised dealer for TAVOL tractors and HIROTA power tillers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
